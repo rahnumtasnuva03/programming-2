@@ -1,0 +1,38 @@
+digraph UML {
+  graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.55, ranksep=0.9, splines=polyline, fontname="Arial", label="Campus Library | UML class diagram", labelloc=t, fontsize=20];
+  node [shape=plain, fontname="Arial", fontsize=11, color="#263746", style=filled, fillcolor="#f7f9fb", margin="0.13,0.08"];
+  edge [fontname="Arial", fontsize=10, color="#263746", arrowsize=0.8];
+  Main [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" BGCOLOR="#f7f9fb"><TR><TD ALIGN="CENTER" BALIGN="LEFT" CELLPADDING="7"><B>Main</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="7">+ main(args): void</TD></TR></TABLE>>];
+  Console [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" BGCOLOR="#f7f9fb"><TR><TD ALIGN="CENTER" BALIGN="LEFT" CELLPADDING="7"><B>ConsoleApp</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="7">- library: LibraryService<BR ALIGN="LEFT"/>- store: TextLibraryStore<BR ALIGN="LEFT"/>- input: Scanner<BR ALIGN="LEFT"/>- dirty: boolean</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="7">+ run(): void</TD></TR></TABLE>>];
+  Store [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" BGCOLOR="#f7f9fb"><TR><TD ALIGN="CENTER" BALIGN="LEFT" CELLPADDING="7"><B>TextLibraryStore</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="7">- file: Path</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="7">+ load(clock): LibraryService<BR ALIGN="LEFT"/>+ save(library): void</TD></TR></TABLE>>];
+  Service [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" BGCOLOR="#f7f9fb"><TR><TD ALIGN="CENTER" BALIGN="LEFT" CELLPADDING="7"><B>LibraryService</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="7">- items: Map&lt;String, LibraryItem&gt;<BR ALIGN="LEFT"/>- members: Map&lt;String, Member&gt;<BR ALIGN="LEFT"/>- activeLoans: Map&lt;String, Loan&gt;<BR ALIGN="LEFT"/>- clock: Clock</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="7">+ addItem(item): void<BR ALIGN="LEFT"/>+ registerMember(member): void<BR ALIGN="LEFT"/>+ borrow(itemId, memberId): Loan<BR ALIGN="LEFT"/>+ restoreLoan(itemId, memberId, date): Loan<BR ALIGN="LEFT"/>+ returnItem(itemId): void<BR ALIGN="LEFT"/>+ catalogue(order): List&lt;LibraryItem&gt;<BR ALIGN="LEFT"/>+ members(): List&lt;Member&gt;<BR ALIGN="LEFT"/>+ activeLoans(): List&lt;Loan&gt;<BR ALIGN="LEFT"/>+ isAvailable(itemId): boolean<BR ALIGN="LEFT"/>+ today(): LocalDate</TD></TR></TABLE>>];
+  Item [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" BGCOLOR="#f7f9fb"><TR><TD ALIGN="CENTER" BALIGN="LEFT" CELLPADDING="7"><B>«abstract»<BR ALIGN="LEFT"/>LibraryItem</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="7">- id: String<BR ALIGN="LEFT"/>- title: String</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="7"># LibraryItem(id, title)<BR ALIGN="LEFT"/>+ getId(): String<BR ALIGN="LEFT"/>+ getTitle(): String<BR ALIGN="LEFT"/>+ loanDays(): int {abstract}<BR ALIGN="LEFT"/>+ type(): String {abstract}<BR ALIGN="LEFT"/>+ detail(): String {abstract}</TD></TR></TABLE>>, fillcolor="#e8f0fa"];
+  Book [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" BGCOLOR="#f7f9fb"><TR><TD ALIGN="CENTER" BALIGN="LEFT" CELLPADDING="7"><B>Book</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="7">- author: String</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="7">+ Book(id, title, author)<BR ALIGN="LEFT"/>+ loanDays(): int<BR ALIGN="LEFT"/>+ type(): String<BR ALIGN="LEFT"/>+ detail(): String</TD></TR></TABLE>>];
+  Magazine [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" BGCOLOR="#f7f9fb"><TR><TD ALIGN="CENTER" BALIGN="LEFT" CELLPADDING="7"><B>Magazine</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="7">- issue: String</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="7">+ Magazine(id, title, issue)<BR ALIGN="LEFT"/>+ loanDays(): int<BR ALIGN="LEFT"/>+ type(): String<BR ALIGN="LEFT"/>+ detail(): String</TD></TR></TABLE>>];
+  Member [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" BGCOLOR="#f7f9fb"><TR><TD ALIGN="CENTER" BALIGN="LEFT" CELLPADDING="7"><B>Member</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="7">- id: String<BR ALIGN="LEFT"/>- name: String</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="7">+ Member(id, name)<BR ALIGN="LEFT"/>+ getId(): String<BR ALIGN="LEFT"/>+ getName(): String</TD></TR></TABLE>>];
+  Loan [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" BGCOLOR="#f7f9fb"><TR><TD ALIGN="CENTER" BALIGN="LEFT" CELLPADDING="7"><B>Loan</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="7">- item: LibraryItem<BR ALIGN="LEFT"/>- member: Member<BR ALIGN="LEFT"/>- borrowedOn: LocalDate<BR ALIGN="LEFT"/>- dueOn: LocalDate</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="7">+ Loan(item, member, date)<BR ALIGN="LEFT"/>+ getItem(): LibraryItem<BR ALIGN="LEFT"/>+ getMember(): Member<BR ALIGN="LEFT"/>+ getBorrowedOn(): LocalDate<BR ALIGN="LEFT"/>+ getDueOn(): LocalDate<BR ALIGN="LEFT"/>+ isOverdue(today): boolean</TD></TR></TABLE>>];
+  Order [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" BGCOLOR="#f7f9fb"><TR><TD ALIGN="CENTER" BALIGN="LEFT" CELLPADDING="7"><B>«interface»<BR ALIGN="LEFT"/>CatalogueOrder</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="7">+ comparator(): Comparator&lt;LibraryItem&gt;</TD></TR></TABLE>>, fillcolor="#e8f0fa"];
+  Title [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" BGCOLOR="#f7f9fb"><TR><TD ALIGN="CENTER" BALIGN="LEFT" CELLPADDING="7"><B>TitleOrder</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="7">+ comparator(): Comparator&lt;LibraryItem&gt;</TD></TR></TABLE>>];
+  Period [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" BGCOLOR="#f7f9fb"><TR><TD ALIGN="CENTER" BALIGN="LEFT" CELLPADDING="7"><B>LoanPeriodOrder</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="7">+ comparator(): Comparator&lt;LibraryItem&gt;</TD></TR></TABLE>>];
+  Exception [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" BGCOLOR="#f7f9fb"><TR><TD ALIGN="CENTER" BALIGN="LEFT" CELLPADDING="7"><B>LibraryException</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="7">+ LibraryException(message)</TD></TR></TABLE>>];
+  Main -> Console [style=dashed, label="creates"];
+  Main -> Store [style=dashed, label="creates"];
+  Console -> Store [taillabel="1", headlabel="1"];
+  Console -> Service [taillabel="1", headlabel="1"];
+  Store -> Service [style=dashed, label="loads / saves"];
+  Service -> Item [dir=both, arrowtail=odiamond, arrowhead=none, taillabel="1", headlabel="0..*"];
+  Service -> Member [dir=both, arrowtail=odiamond, arrowhead=none, taillabel="1", headlabel="0..*"];
+  Service -> Loan [dir=both, arrowtail=diamond, arrowhead=none, taillabel="1", headlabel="0..*"];
+  Loan -> Item [taillabel="0..1", headlabel="1", constraint=false, labeldistance=1.5];
+  Loan -> Member [taillabel="0..*", headlabel="1", constraint=false, labeldistance=1.5];
+  Book -> Item [arrowhead=empty, constraint=false];
+  Magazine -> Item [arrowhead=empty, constraint=false];
+  Service -> Order [style=dashed, label="uses strategy"];
+  Title -> Order [style=dashed, arrowhead=empty, constraint=false];
+  Period -> Order [style=dashed, arrowhead=empty, constraint=false];
+  Service -> Exception [style=dashed, label="throws"];
+  {rank=same; Console; Store;}
+  {rank=same; Member; Loan; Item; Order; Exception; Member -> Loan -> Item -> Order -> Exception [style=invis, weight=100];}
+  {rank=same; Book; Magazine; Title; Period;}
+  Item -> Book [style=invis]; Item -> Magazine [style=invis]; Order -> Title [style=invis]; Order -> Period [style=invis];
+}
